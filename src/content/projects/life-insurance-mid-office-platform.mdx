@@ -1,0 +1,17 @@
+---
+title: "Life Insurance Mid-Office Platform"
+---
+
+This note supplements the structured sections above and does not repeat them. It is anonymized and describes the architectural intent only.
+
+### Design considerations
+
+- **Separation of concerns:** channels, orchestration, domain services and core systems are treated as distinct tiers so each can evolve independently.
+- **Process versus domain logic:** long-running workflow state is kept in the orchestration tier, while validation and party-related logic sit in domain services.
+- **Integration boundary:** access to enterprise systems is intended to pass through a governed API layer rather than point-to-point calls.
+
+### Items to confirm before publishing
+
+- [Confirm before publishing] Exact role, scope and the period of involvement.
+- [Confirm before publishing] Any outcome statement above that reflects actual results rather than design intent.
+- [Confirm before publishing] That the description is approved for public sharing and contains no confidential detail.

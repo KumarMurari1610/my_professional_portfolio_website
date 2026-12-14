@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+/* ─── Design tokens: dark-navy default ─────────────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --bg:          #0d1117;   /* deep navy page background */
+  --bg-surface:  #161b22;   /* card / section surface */
+  --bg-elevated: #1f2937;   /* elevated surface (dropdowns, modals) */
+
+  /* Text */
+  --text:        #e6edf3;   /* primary text */
+  --text-muted:  #8b949e;   /* secondary / muted text */
+
+  /* Accent – blue. Contrast-checked (WCAG AA): accent-fg on accent 5.15:1,
+     accent-fg on accent-hover 7.44:1, accent-hover as text on bg 7.44:1. */
+  --accent:      #3b82f6;   /* primary blue accent */
+  --accent-hover:#60a5fa;   /* lighter on hover (also the accent badge text colour) */
+  --accent-fg:   #0d1117;   /* text on accent backgrounds */
+
+  /* Border */
+  --border:      #30363d;   /* default border */
+  --border-muted:#21262d;   /* subtle border */
+
+  /* Focus ring */
+  --ring:        #3b82f6;
+
+  /* Nav */
+  --nav-bg:      rgba(13, 17, 23, 0.90); /* translucent header */
+
+  /* Status / feedback (badge text on a 10% tint of itself, all >= 4.5:1) */
+  --success:     #22c55e;
+  --warning:     #f59e0b;
+  --danger:      #f87171;
+}
+
+/* ─── Light theme ───────────────────────────────────────────────────────────── */
+[data-theme="light"] {
+  --bg:          #f8fafc;
+  --bg-surface:  #ffffff;
+  --bg-elevated: #f1f5f9;
+
+  --text:        #0f172a;
+  --text-muted:  #475569;
+
+  --accent:      #2563eb;
+  --accent-hover:#1d4ed8;
+  --accent-fg:   #ffffff;
+
+  --border:      #e2e8f0;
+  --border-muted:#f1f5f9;
+
+  --ring:        #2563eb;
+
+  --nav-bg:      rgba(248, 250, 252, 0.90);
+
+  /* Darker status colours so tinted badges meet 4.5:1 on a light background */
+  --success:     #166534;
+  --warning:     #92400e;
+  --danger:      #b91c1c;
+}
+
+/* ─── Map tokens into Tailwind v4 theme ─────────────────────────────────────── */
+@theme inline {
+  /* Fonts – wired by next/font variables set on <html> */
+  --font-sans:    var(--font-inter);
+  --font-mono:    var(--font-jetbrains-mono);
+
+  /* Colour palette */
+  --color-bg:          var(--bg);
+  --color-bg-surface:  var(--bg-surface);
+  --color-bg-elevated: var(--bg-elevated);
+
+  --color-text:        var(--text);
+  --color-text-muted:  var(--text-muted);
+
+  --color-accent:      var(--accent);
+  --color-accent-hover:var(--accent-hover);
+  --color-accent-fg:   var(--accent-fg);
+
+  --color-border:      var(--border);
+  --color-border-muted:var(--border-muted);
+
+  --color-ring:        var(--ring);
+
+  --color-success:     var(--success);
+  --color-warning:     var(--warning);
+  --color-danger:      var(--danger);
+
+  /* Type scale */
+  --text-xs:   0.75rem;    /* 12px */
+  --text-sm:   0.875rem;   /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg:   1.125rem;   /* 18px */
+  --text-xl:   1.25rem;    /* 20px */
+  --text-2xl:  1.5rem;     /* 24px */
+  --text-3xl:  1.875rem;   /* 30px */
+  --text-4xl:  2.25rem;    /* 36px */
+  --text-5xl:  3rem;       /* 48px */
+  --text-6xl:  3.75rem;    /* 60px */
+
+  /* Spacing rhythm for sections */
+  --spacing-section:  5rem;    /* py on Section */
+  --spacing-container:1.5rem;  /* px on Container */
+}
+
+/* ─── Base styles ─────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-inter, system-ui, sans-serif);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+}
+
+/* ─── Focus styles ───────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Remove default focus ring for mouse users (focus-visible does the work) */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ─── Selection ──────────────────────────────────────────────────────────── */
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+/* ─── Scrollbar (Webkit) – subtle, respects theme ───────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ─── Utility: visually hidden (accessible) ─────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ─── Smooth transitions for theme toggle ───────────────────────────────── */
+body,
+header,
+footer,
+nav {
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  header,
+  footer,
+  nav {
+    transition: none;
+  }
+}

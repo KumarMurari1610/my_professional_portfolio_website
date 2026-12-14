@@ -1,0 +1,85 @@
+﻿---
+title: "Enterprise Application Modernization"
+summary: "Sample draft: a generic overview of common modernization approaches, used to demonstrate the MDX pipeline. Not a published article."
+author: "Kumar Murari"
+category: "Modernization"
+status: "draft"
+order: 4
+tags: ["modernization", "architecture"]
+seo:
+  title: "Enterprise Application Modernization (sample draft)"
+  description: "Sample draft overview of common application modernization approaches. Not a published article."
+---
+
+## Sample draft
+
+This is a sample draft that demonstrates headings, lists, a code block, a table and a callout in the MDX pipeline. It uses only general, widely accepted statements and is **not** a published article.
+
+> **Note:** The owner has not reviewed or approved this draft for publication. Treat it as a sample.
+
+## Why modernize
+
+Organizations typically consider modernizing an application for reasons such as:
+
+- Rising cost or difficulty of maintaining legacy technology
+- Difficulty integrating with newer systems
+- Slow release cycles
+- Skills or vendor-support constraints
+
+## Common approaches
+
+Several well-known options exist, and one application can use a mix of them.
+
+<table>
+  <thead>
+    <tr>
+      <th>Approach</th>
+      <th>General idea</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Rehost</td>
+      <td>Move the application to new infrastructure with minimal change</td>
+    </tr>
+    <tr>
+      <td>Replatform</td>
+      <td>Move to a new platform with limited changes to the application</td>
+    </tr>
+    <tr>
+      <td>Refactor</td>
+      <td>Restructure or rewrite parts of the application</td>
+    </tr>
+    <tr>
+      <td>Replace</td>
+      <td>Substitute the application with another product or service</td>
+    </tr>
+    <tr>
+      <td>Retire</td>
+      <td>Decommission an application that is no longer needed</td>
+    </tr>
+  </tbody>
+</table>
+
+## Incremental migration
+
+The strangler fig pattern replaces parts of a system step by step. A routing layer sends each request either to the legacy system or to its replacement, and routes move over gradually.
+
+```ts
+// Illustrative sketch only: route by capability during an incremental migration.
+const migratedPaths = ["/orders", "/customers"];
+
+function chooseBackend(path: string): "modern" | "legacy" {
+  return migratedPaths.some((p) => path.startsWith(p)) ? "modern" : "legacy";
+}
+```
+
+## Questions to answer first
+
+1. Which business capabilities matter most?
+2. What are the dependencies between applications?
+3. How will the work be tested and rolled back?
+
+## Status
+
+This draft is a sample of the blog format. It contains no measurements, case results or recommendations specific to any organization.

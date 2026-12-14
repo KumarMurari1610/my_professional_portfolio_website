@@ -1,0 +1,17 @@
+---
+title: "Enterprise BPM Transformation"
+---
+
+This note supplements the structured sections above and does not repeat them. It is anonymized and describes the architectural intent only.
+
+### Design considerations
+
+- **Process, rules and integration as separate concerns:** workflow definition, decision logic and system integration are kept in separate layers so that each can change at its own pace.
+- **Reusability:** common patterns such as error handling, retries and approvals are intended to be built once and reused across processes.
+- **Operational visibility:** process state is designed to be observable so that operations teams can monitor work in flight.
+
+### Items to confirm before publishing
+
+- [Confirm before publishing] Exact role, scope and the period of involvement.
+- [Confirm before publishing] Any outcome statement above that reflects actual results rather than design intent.
+- [Confirm before publishing] That the description is approved for public sharing and contains no confidential detail.
